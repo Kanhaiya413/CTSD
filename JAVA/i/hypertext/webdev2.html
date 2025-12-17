@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Link Email</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f9fa;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        a:hover {
+            color: #ff5733;
+        }
+
+        ul, ol, dl {
+            margin-left: 40px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin-top: 20px;
+            background-color: #fff;
+        }
+
+        table, th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+        }
+
+        caption {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        tfoot td {
+            text-align: center;
+            font-style: italic;
+            background-color: #e8e8e8;
+        }
+
+        img {
+            margin-top: 15px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            max-width: 300px;
+        }
+
+        form {
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+            width: 50%;
+            margin-top: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            margin-top: 5px;
+            margin-bottom: 10px;
+            padding: 5px;
+            width: 95%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        input[type=radio], input[type=checkbox] {
+            width: auto;
+        }
+
+        input[type=submit], input[type=reset], input[type=button] {
+            width: auto;
+            padding: 8px 15px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        input[type=submit]:hover, input[type=reset]:hover, input[type=button]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Contact Me</h1>
+    <a href="https://www.google.com/">Click here to open Google</a>
+    <br>
+    <a href="mailto:your.email@example.com">My Email</a>
+
+    <p><b>1. UNORDERED LIST -</b></p>
+    <h6>It adds some symbols before sentences like:
+        <ul type="square">
+            <li>Apple</li>
+            <li>Mango</li>
+            <li>Grapes</li>
+        </ul>
+    </h6>
+
+    <p><b>2. ORDERED LIST -</b></p>
+    <ol type="A">
+        <li>Apple</li>
+        <li>Mango</li>
+        <li>Grapes</li>
+    </ol>
+
+    <p><b>3. DESCRIPTION LIST -</b></p>
+    <dl>
+        <dt><b>Apple</b></dt>
+        <dd>Red colored fruit</dd>
+        <dt><b>Mango</b></dt>
+        <dd>Mango is a fruit</dd>
+        <dt><b>Grapes</b></dt>
+        <dd>Grapes are sour in taste</dd>
+    </dl>
+
+    <table>
+        <caption>Fruit Information Table</caption>
+        <thead>
+            <tr>
+                <th>Fruit</th>
+                <th>Color</th>
+                <th>Taste</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Mango</td>
+                <td>Yellow</td>
+                <td>Sweet</td>
+            </tr>
+            <tr>
+                <td>Apple</td>
+                <td>Red</td>
+                <td>Sweet</td>
+            </tr>
+            <tr>
+                <td>Grapes</td>
+                <td>Green</td>
+                <td>Sweet</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3">All fruits are healthy.</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <img src="file:///C:/Users/kanhi/Downloads/fruit_basket.jpg" alt="Fruit Basket">
+    <img src="example.jpg" usemap="#shape-map">
+
+    <map name="shape-map">
+        <area shape="rect" coords="20,20,120,120" href="square.html" alt="A Square">
+    </map>
+
+    <form>
+        <label>User Name</label>
+        <input type="text"/>
+
+        <label>Description</label>
+        <textarea rows="3" cols="50" name="description">Enter description...</textarea>
+
+        <label>Password</label>
+        <input type="password"/>
+
+        <label>Email</label>
+        <input type="email"/>
+
+        <label>Search</label>
+        <input type="search"/>
+
+        <label>URL</label>
+        <input type="url"/>
+
+        <label>File</label>
+        <input type="file"/>
+
+        <label>Date</label>
+        <input type="date"/>
+
+        <label>Gender</label><br>
+        <input type="radio" name="subject" value="male"> Male
+        <input type="radio" name="subject" value="female"> Female
+
+        <label>Subjects</label><br>
+        <input type="checkbox" name="maths"> Maths
+        <input type="checkbox" name="physics"> Physics
+        <input type="checkbox" name="science"> Science
+        <input type="checkbox" name="java"> Java
+
+        <label>Subjects with Dropdown List</label>
+        <select name="select">
+            <option value="Maths" selected>Maths</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+        </select>
+
+        <label>Select Color</label>
+        <input type="color" />
+
+        <input type="submit" value="Submit" />
+        <input type="reset" value="Reset" />
+        <input type="button" value="OK" />
+    </form>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>प्रश्नपत्र</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    select, button { margin: 10px; padding: 5px; font-size: 16px; }
+    .question { margin: 15px 0; }
+    .options { margin-left: 20px; }
+    #thankyou { color: green; font-size: 20px; display: none; margin-top: 20px; }
+  </style>
+  <script>
+    const questions = {
+      physics: {
+        hindi: [
+          { q: "गति के पहले नियम को परिभाषित करें।", o: ["बल के बिना कोई गति नहीं होती", "वस्तु विराम में या एकसमान गति में बनी रहती है", "बल वस्तु को गति में लाता है", "इनमें से कोई नहीं"] },
+          { q: "बल और संवेग में क्या अंतर है?", o: ["दोनों एक जैसे हैं", "बल गति है", "बल तात्कालिक होता है, संवेग संचयी", "बल द्रव्यमान है"] },
+          { q: "गुरुत्वाकर्षण स्थिरांक का मान क्या है?", o: ["9.8", "6.67 x 10⁻¹¹", "3.14", "10"] },
+          { q: "न्यूटन के तीसरे नियम का उदाहरण?", o: ["कुर्सी पर बैठना", "गेंद का गिरना", "क्रिया-प्रतिक्रिया", "घर्षण"] },
+          { q: "वेग और त्वरण में अंतर?", o: ["कोई अंतर नहीं", "वेग गति है, त्वरण परिवर्तन की दर", "दोनों बल हैं", "इनमें से कोई नहीं"] }
+        ],
+        english: [
+          { q: "Define Newton's First Law.", o: ["No motion without force", "Object remains at rest or uniform motion", "Force changes shape", "None"] },
+          { q: "Difference between force and momentum?", o: ["Same", "Force is motion", "Force is instant, momentum is cumulative", "Force is mass"] },
+          { q: "Value of gravitational constant?", o: ["9.8", "6.67 x 10⁻¹¹", "3.14", "10"] },
+          { q: "Example of Newton’s Third Law?", o: ["Sitting on chair", "Ball falling", "Action-reaction", "Friction"] },
+          { q: "Difference between velocity and acceleration?", o: ["No difference", "Velocity is speed, acceleration is rate of change", "Both are forces", "None"] }
+        ]
+      },
+      chemistry: {
+        hindi: [
+          { q: "परमाणु संख्या क्या होती है?", o: ["न्यूट्रॉन की संख्या", "प्रोटॉन की संख्या", "द्रव्यमान", "परमाणु भार"] },
+          { q: "पीरियॉडिक टेबल क्या है?", o: ["संख्याओं की तालिका", "तत्वों की व्यवस्थित सूची", "अणुओं की सूची", "क्षारीय तालिका"] },
+          { q: "एसिड और बेस में क्या अंतर है?", o: ["कोई नहीं", "एसिड तीव्र होते हैं", "पीएच मान अलग होता है", "बेस जल में घुलते नहीं"] },
+          { q: "जल का रासायनिक सूत्र?", o: ["H2O", "CO2", "O2", "NaCl"] },
+          { q: "अवकरण और ऑक्सीकरण में अंतर?", o: ["कोई नहीं", "इलेक्ट्रॉन हटाना और जोड़ना", "प्रोटॉन में परिवर्तन", "इनमें से कोई नहीं"] }
+        ],
+        english: [
+          { q: "What is atomic number?", o: ["No. of neutrons", "No. of protons", "Mass", "Atomic weight"] },
+          { q: "What is periodic table?", o: ["Table of numbers", "Organized list of elements", "Molecule chart", "Alkali chart"] },
+          { q: "Difference between acid and base?", o: ["None", "Acid is strong", "Different pH values", "Base is not soluble"] },
+          { q: "Chemical formula of water?", o: ["H2O", "CO2", "O2", "NaCl"] },
+          { q: "Difference between reduction and oxidation?", o: ["None", "Electron loss/gain", "Proton change", "None of these"] }
+        ]
+      },
+      math: {
+        hindi: [
+          { q: "पूर्णांक किसे कहते हैं?", o: ["धनात्मक संख्याएँ", "ऋणात्मक संख्याएँ", "सभी पूर्ण संख्याएँ", "केवल शून्य"] },
+          { q: "क्षेत्रफल और परिमिति में अंतर?", o: ["कोई नहीं", "क्षेत्रफल जगह, परिमिति सीमा", "दोनों समान", "इनमें से कोई नहीं"] },
+          { q: "पाई (π) का मान क्या होता है?", o: ["2.14", "3.14", "1.62", "4.13"] },
+          { q: "त्रिभुज के कोणों का योग?", o: ["90°", "360°", "180°", "100°"] },
+          { q: "सरलीकरण का नियम?", o: ["बाद में जोड़ें", "बोडमास", "गुणा पहले", "कोई नियम नहीं"] }
+        ],
+        english: [
+          { q: "What are integers?", o: ["Positive numbers", "Negative numbers", "All whole numbers", "Only zero"] },
+          { q: "Difference between area and perimeter?", o: ["None", "Area is space, perimeter is boundary", "Both same", "None of these"] },
+          { q: "Value of pi (π)?", o: ["2.14", "3.14", "1.62", "4.13"] },
+          { q: "Sum of angles in a triangle?", o: ["90°", "360°", "180°", "100°"] },
+          { q: "Rule of simplification?", o: ["Add later", "BODMAS", "Multiply first", "No rule"] }
+        ]
+      }
+    };
+
+    function loadQuestions() {
+      const sub = document.getElementById("subject").value;
+      const lang = document.getElementById("language").value;
+      const box = document.getElementById("question-box");
+      const qset = questions[sub][lang];
+      box.innerHTML = "";
+
+      qset.forEach((q, i) => {
+        const div = document.createElement("div");
+        div.className = "question";
+        div.innerHTML = `<b>Q${i + 1}: ${q.q}</b>`;
+        const opts = document.createElement("div");
+        opts.className = "options";
+        q.o.forEach((opt, j) => {
+          const id = `q${i}_opt${j}`;
+          opts.innerHTML += `
+            <div>
+              <input type="radio" name="q${i}" id="${id}">
+              <label for="${id}">${opt}</label>
+            </div>`;
+        });
+        div.appendChild(opts);
+        box.appendChild(div);
+      });
+
+      document.getElementById("thankyou").style.display = "none";
+    }
+
+    function submitForm() {
+      document.getElementById("question-box").style.display = "none";
+      document.getElementById("thankyou").style.display = "block";
+    }
+
+    window.onload = loadQuestions;
+  </script>
+</head>
+<body>
+  <h2>प्रश्नपत्र / Question Paper</h2>
+
+  <label for="subject">विषय चुनें / Select Subject:</label>
+  <select id="subject" onchange="loadQuestions()">
+    <option value="physics">भौतिकी / Physics</option>
+    <option value="chemistry">रसायन / Chemistry</option>
+    <option value="math">गणित / Math</option>
+  </select>
+
+  <label for="language">भाषा चुनें / Select Language:</label>
+  <select id="language" onchange="loadQuestions()">
+    <option value="hindi">हिन्दी</option>
+    <option value="english">English</option>
+  </select>
+
+  <form onsubmit="event.preventDefault(); submitForm();">
+    <div id="question-box"></div>
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="thankyou">✅ Thank you for submitting!</div>
+</body>
+</html>
